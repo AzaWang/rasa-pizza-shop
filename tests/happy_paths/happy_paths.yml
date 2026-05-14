@@ -1,0 +1,71 @@
+version: "3.1"
+
+stories:
+- story: happy path - standard pizza order
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: order_pizza
+  - action: action_create_order
+  - intent: select_size
+  - slot_was_set:
+    - pizza_size: medium
+  - action: utter_ask_pizza_type
+  - intent: select_pizza_type
+  - slot_was_set:
+    - pizza_type: margherita
+  - action: action_add_pizza
+  - intent: affirm
+  - action: utter_ask_confirm
+  - intent: checkout
+  - action: action_checkout_order
+  - intent: goodbye
+  - action: utter_goodbye
+
+- story: happy path - order with drink
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: order_pizza
+  - action: action_create_order
+  - intent: select_size
+  - slot_was_set:
+    - pizza_size: large
+  - intent: select_pizza_type
+  - slot_was_set:
+    - pizza_type: hawaiian
+  - action: action_add_pizza
+  - intent: order_drink
+  - slot_was_set:
+    - drink_type: beer
+  - action: action_add_drink
+  - intent: checkout
+  - action: action_checkout_order
+
+- story: path - check menu
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: view_menu
+  - action: action_get_menu
+  - intent: order_pizza
+  - action: action_create_order
+
+- story: path - customized pizza
+  steps:
+  - intent: order_pizza
+  - action: action_create_order
+  - intent: select_size
+  - slot_was_set:
+    - pizza_size: small
+  - intent: customize_pizza
+  - slot_was_set:
+    - custom_toppings:
+    - extra cheese
+    - mushrooms
+  - intent: select_pizza_type
+  - slot_was_set:
+    - pizza_type: marinara
+  - action: action_add_pizza
+  - intent: checkout
+  - action: action_checkout_order

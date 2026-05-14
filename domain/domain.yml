@@ -1,0 +1,156 @@
+version: "3.1"
+
+intents:
+  - greet
+  - order_pizza
+  - select_size
+  - select_pizza_type
+  - customize_pizza
+  - customize_inquiry
+  - toppings_inquiry
+  - drink_inquiry
+  - order_drink
+  - view_menu
+  - view_order
+  - checkout
+  - checkout_pickup
+  - business_hours
+  - goodbye
+  - affirm
+  - deny
+  - price_inquiry
+  - pickup_inquiry
+  - set_pickup_time
+  - remove_item
+
+entities:
+  - pizza_size
+  - pizza_type
+  - drink_type
+    - action_handle_order_confirmation
+    - action_handle_order_denial
+  - topping
+  - day_of_week
+  - pickup_time
+
+slots:
+  pizza_size:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: pizza_size
+  pizza_type:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: pizza_type
+  drink_type:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: drink_type
+  custom_toppings:
+    type: list
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: topping
+  pickup_time:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: pickup_time
+  day_of_week:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: day_of_week
+  is_pickup:
+    type: bool
+    influence_conversation: false
+    mappings:
+      - type: custom
+  awaiting_confirmation:
+    type: bool
+    influence_conversation: true
+    mappings:
+      - type: custom
+  order_id:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: custom
+
+responses:
+  utter_greet:
+    - text: "Welcome to our pizza shop! 🍕 Would you like to order a pizza?"
+    - text: "Hello! What can I help you with today? We have delicious pizzas and drinks!"
+
+  utter_ask_pizza_size:
+    - text: "What size would you like? We have small (€12), medium (€14), and large (€18)."
+
+  utter_ask_pizza_type:
+    - text: "What type of pizza would you like? We have Margherita (€2 discount!), Marinara, and Hawaiian."
+
+  utter_ask_confirm:
+    - text: "Is that all for you?"
+
+  utter_goodbye:
+    - text: "Thank you for ordering! Enjoy your pizza! 😋"
+    - text: "Goodbye! See you next time!"
+
+  utter_customize_inquiry:
+    - text: "Yes! You can customize your pizza with extra toppings. We offer: extra cheese, mushrooms, pepperoni, onions, garlic, olives, bell peppers, and jalapeños. Just let me know what you'd like to add!"
+
+  utter_toppings_inquiry:
+    - text: "🌿 **Available Toppings:**\n- Extra Cheese\n- Mushrooms\n- Pepperoni\n- Onions\n- Garlic\n- Olives\n- Bell Peppers\n- Jalapeños\n\nJust tell me which toppings you'd like to add to your pizza!"
+
+  utter_drink_inquiry:
+    - text: "Yes, we have drinks! 🍹\n- Cola: €2.50\n- Sprite: €2.50\n- Fanta Orange: €2.50\n- Water: €1.50\n- Juice: €3.00\n- Beer: €4.00\n- Wine: €5.00\n\nWould you like to add one to your order?"
+
+  utter_pickup_inquiry:
+    - text: "Yes, absolutely! You can pick up your order at our store. Just let us know your preferred pickup time and we'll have it ready for you! What day works for you?"
+
+  utter_set_pickup_time:
+    - text: "Got it! We'll have your order ready for pickup. Please come during our business hours. Would you like to confirm your order now?"
+
+  utter_remove_item_ask:
+    - text: "Which item would you like to remove? Please mention the pizza or drink name."
+
+  utter_price_inquiry:
+    - text: "The Margherita has a €2 discount applied automatically! Let me show you your current order total."
+
+  utter_default:
+    - text: "I'm sorry, I didn't understand that. Can you please rephrase?"
+    - text: "Could you rephrase that? You can ask me to show your order, checkout, or ask about prices."
+
+actions:
+  - action_create_order
+  - action_add_pizza
+  - action_add_drink
+  - action_checkout_order
+  - action_checkout_pickup
+  - action_set_pickup_time
+  - action_get_business_hours
+  - action_get_menu
+  - action_show_order_summary
+  - action_handle_order_confirmation
+  - action_handle_order_denial
+  - utter_greet
+  - utter_ask_pizza_size
+  - utter_ask_pizza_type
+  - utter_ask_confirm
+  - utter_goodbye
+  - utter_price_inquiry
+  - utter_customize_inquiry
+  - utter_toppings_inquiry
+  - utter_drink_inquiry
+  - utter_pickup_inquiry
+  - utter_set_pickup_time
+  - action_remove_item
+  - utter_default

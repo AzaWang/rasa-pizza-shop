@@ -1,0 +1,13 @@
+# Rasa Endpoints for Pizza Shop Assistant
+
+action_endpoint:
+  url: http://localhost:5055/webhook
+
+# Optional: NLU server
+# nlu_endpoint:
+#   url: http://localhost:5000
+
+# Optional: Tracker store
+# tracker_store:
+#   type: sqllite
+#   db: rasa.db

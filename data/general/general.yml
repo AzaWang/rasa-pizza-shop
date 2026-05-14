@@ -1,0 +1,36 @@
+version: "3.1"
+
+nlu:
+- intent: greet
+  examples: |
+    - hey
+    - hello
+    - hi
+
+- intent: goodbye
+  examples: |
+    - bye
+    - goodbye
+    - see you
+
+- intent: business_hours
+  examples: |
+    - what are your hours
+    - when are you open
+    - are you open on monday
+
+- intent: view_menu
+  examples: |
+    - show me the menu
+    - what pizzas do you have
+
+stories:
+- story: inquire about hours
+  steps:
+  - intent: business_hours
+  - action: action_get_business_hours
+
+- story: view menu
+  steps:
+  - intent: view_menu
+  - action: action_get_menu

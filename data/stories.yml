@@ -1,0 +1,165 @@
+version: "3.1"
+
+stories:
+- story: happy path - order pizza with drink and checkout
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: order_pizza
+  - action: action_create_order
+  - intent: select_size
+  - slot_was_set:
+    - pizza_size: medium
+  - intent: select_pizza_type
+  - slot_was_set:
+    - pizza_type: margherita
+  - action: action_add_pizza
+  - intent: order_drink
+  - slot_was_set:
+    - drink_type: cola
+  - action: action_add_drink
+  - intent: checkout
+  - action: action_checkout_order
+  - intent: goodbye
+  - action: utter_goodbye
+
+- story: happy path - customize pizza
+  steps:
+  - intent: order_pizza
+  - action: action_create_order
+  - intent: select_size
+  - slot_was_set:
+    - pizza_size: large
+  - intent: customize_pizza
+  - slot_was_set:
+    - custom_toppings: ["mushrooms", "olives"]
+  - intent: select_pizza_type
+  - slot_was_set:
+    - pizza_type: marinara
+  - action: action_add_pizza
+  - intent: checkout
+  - action: action_checkout_order
+
+- story: path - check menu and hours
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: view_menu
+  - action: action_get_menu
+  - intent: business_hours
+  - action: action_get_business_hours
+
+- story: path - multiple pizzas
+  steps:
+  - intent: order_pizza
+  - action: action_create_order
+  - intent: select_size
+  - slot_was_set:
+    - pizza_size: small
+  - intent: select_pizza_type
+  - slot_was_set:
+    - pizza_type: hawaiian
+  - action: action_add_pizza
+  - intent: order_pizza
+  - action: action_create_order
+  - intent: select_size
+  - slot_was_set:
+    - pizza_size: large
+  - intent: select_pizza_type
+  - slot_was_set:
+    - pizza_type: margherita
+  - action: action_add_pizza
+  - intent: checkout
+  - action: action_checkout_order
+
+rules:
+- rule: activate form when user orders pizza
+  steps:
+  - intent: order_pizza
+  - action: action_create_order
+
+- rule: respond to view menu
+  steps:
+  - intent: view_menu
+  - action: action_get_menu
+
+- rule: respond to greet
+  steps:
+  - intent: greet
+  - action: utter_greet
+
+- rule: respond to goodbye
+  steps:
+  - intent: goodbye
+  - action: utter_goodbye
+
+- rule: respond to view order
+  steps:
+  - intent: view_order
+  - action: action_show_order_summary
+
+- rule: respond to price inquiry
+  steps:
+  - intent: price_inquiry
+  - action: utter_price_inquiry
+  - action: action_show_order_summary
+
+- rule: respond to customize inquiry
+  steps:
+  - intent: customize_inquiry
+  - action: utter_customize_inquiry
+
+- rule: respond to toppings inquiry
+  steps:
+  - intent: toppings_inquiry
+  - action: utter_toppings_inquiry
+
+- rule: respond to drink inquiry
+  steps:
+  - intent: drink_inquiry
+  - action: utter_drink_inquiry
+
+- rule: respond to business hours
+  steps:
+  - intent: business_hours
+  - action: action_get_business_hours
+
+- rule: checkout order
+  steps:
+  - intent: checkout
+  - action: action_checkout_order
+
+- rule: add drink items
+  steps:
+  - intent: order_drink
+  - action: action_add_drink
+
+- rule: respond to pickup inquiry
+  steps:
+  - intent: pickup_inquiry
+  - action: utter_pickup_inquiry
+
+- rule: respond to set pickup time
+  steps:
+  - intent: set_pickup_time
+  - action: action_set_pickup_time
+
+- rule: remove item from order
+  steps:
+  - intent: remove_item
+  - action: action_remove_item
+
+- rule: checkout with pickup
+  steps:
+  - intent: checkout_pickup
+  - action: action_checkout_pickup
+
+- rule: confirm pending order
+  steps:
+  - intent: affirm
+  - action: action_handle_order_confirmation
+
+- rule: deny pending order
+  steps:
+  - intent: deny
+  - action: action_handle_order_denial

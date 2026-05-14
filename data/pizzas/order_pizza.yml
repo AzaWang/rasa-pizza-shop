@@ -1,0 +1,28 @@
+version: "3.1"
+
+nlu:
+- intent: greet
+  examples: |
+    - hey
+    - hello
+    - hi
+    - good morning
+
+stories:
+- story: pizza order flow
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: order_pizza
+  - action: action_create_order
+  - intent: select_size
+  - slot_was_set:
+    - pizza_size: medium
+  - intent: select_pizza_type
+  - slot_was_set:
+    - pizza_type: margherita
+  - action: action_add_pizza
+  - intent: checkout
+  - action: action_checkout_order
+  - intent: goodbye
+  - action: utter_goodbye

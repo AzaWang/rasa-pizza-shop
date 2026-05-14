@@ -1,0 +1,378 @@
+version: "3.1"
+
+nlu:
+- intent: greet
+  examples: |
+    - hey
+    - hello
+    - hi
+    - good morning
+    - good afternoon
+    - good evening
+
+- intent: order_pizza
+  examples: |
+    - i want to order a pizza
+    - i want to order
+    - let me order
+    - i'd like to place an order
+    - i'd like to order a pizza
+    - can i have a pizza
+    - get me a pizza
+    - i want a [margherita](pizza_type) pizza
+    - i want a [marinara](pizza_type) pizza
+    - i want a [hawaiian](pizza_type) pizza
+    - i want a [small](pizza_size) [margherita](pizza_type) with [extra cheese](topping)
+    - i want a [medium](pizza_size) [marinara](pizza_type) with [onions](topping)
+    - i want a [large](pizza_size) [hawaiian](pizza_type) with [mushrooms](topping)
+    - i want a [small](pizza_size) [margerina](pizza_type) with [extra cheese](topping)
+    - i want a [medium](pizza_size) [mariara](pizza_type) with [onions](topping)
+    - i want a [large](pizza_size) [hawaina](pizza_type) with [mushrooms](topping)
+    - i want a [small](pizza_size) [margherita](pizza_type), [medium](pizza_size) [marinara](pizza_type), and [large](pizza_size) [hawaiian](pizza_type)
+    - i want a [small](pizza_size) [margerina](pizza_type) with [extra cheese](topping), [medium](pizza_size) [mariara](pizza_type) with [onions](topping), and [large](pizza_size) [hawaina](pizza_type) with [mushrooms](topping)
+    - i want two pizzas: one [large](pizza_size) [hawaiian](pizza_type) and one [small](pizza_size) [marinara](pizza_type) with [cheese](topping)
+    - two pizzas please, one [small](pizza_size) [margherita](pizza_type) with [mushrooms](topping) and one [medium](pizza_size) [hawaiian](pizza_type)
+    - change it to a [large](pizza_size) [marinara](pizza_type) pizza
+    - switch it to [small](pizza_size) [hawaiian](pizza_type)
+    - replace it with a [medium](pizza_size) [margherita](pizza_type)
+
+- intent: select_size
+  examples: |
+    - [small](pizza_size)
+    - [medium](pizza_size)
+    - [large](pizza_size)
+    - i want a [small](pizza_size) one
+    - make it [large](pizza_size)
+    - [medium](pizza_size) size please
+    - i'll go with [small](pizza_size)
+    - [large](pizza_size) please
+    - [medium](pizza_size) would be great
+    - make it [small](pizza_size)
+
+- intent: select_pizza_type
+  examples: |
+    - [margherita](pizza_type)
+    - [marinara](pizza_type)
+    - [hawaiian](pizza_type)
+    - i want [margherita](pizza_type)
+    - give me [hawaiian](pizza_type)
+    - [marinara](pizza_type) pizza
+    - i'll have the [margherita](pizza_type)
+    - [hawaiian](pizza_type) please
+    - [margherita](pizza_type) sounds good
+    - i'd like [marinara](pizza_type)
+    - [medium](pizza_size) [margherita](pizza_type)
+    - [small](pizza_size) [marinara](pizza_type)
+    - [large](pizza_size) [hawaiian](pizza_type)
+    - [large](pizza_size) [margherita](pizza_type)
+    - [medium](pizza_size) [hawaiian](pizza_type)
+    - [small](pizza_size) [margherita](pizza_type)
+    - a [medium](pizza_size) [margherita](pizza_type) please
+    - [margherita](pizza_type) [medium](pizza_size) size
+    - i want [medium](pizza_size) [margherita](pizza_type)
+    - give me [large](pizza_size) [marinara](pizza_type)
+
+- intent: customize_pizza
+  examples: |
+    - add extra cheese
+    - with mushrooms
+    - can i add pepperoni
+    - i want extra toppings
+    - add onions and garlic
+    - can you customize it
+    - make it with extra meat
+    - add vegetables
+
+- intent: customize_inquiry
+  examples: |
+    - can i customize my pizza
+    - can i customize the pizza
+    - is it possible to customize
+    - do you allow customization
+    - can i change the toppings
+    - can i add extra ingredients
+    - can i personalize my pizza
+    - is there any customization option
+    - can i modify my pizza
+    - do you do custom pizzas
+
+- intent: toppings_inquiry
+  examples: |
+    - what toppings can i add
+    - what toppings do you have
+    - which toppings are available
+    - what extra toppings do you offer
+    - what can i add on my pizza
+    - what ingredients can i add
+    - list available toppings
+    - what are the topping options
+    - tell me about toppings
+    - what can i put on my pizza
+
+- intent: drink_inquiry
+  examples: |
+    - can i order drinks
+    - do you have drinks
+    - what drinks do you have
+    - can i add a drink
+    - is there a drinks menu
+    - what beverages do you offer
+    - do you serve drinks
+    - can i get something to drink
+    - what drinks are available
+    - do you have any drinks
+
+- intent: order_drink
+  examples: |
+    - i want a drink
+    - add a drink
+    - can i have a [cola](drink_type)
+    - get me a [beer](drink_type)
+    - add [water](drink_type)
+    - i'd like a [juice](drink_type)
+    - can i have [wine](drink_type)
+    - i want a [cola](drink_type) please
+    - add a [beer](drink_type) to my order
+    - [water](drink_type) please
+    - i'll have a [juice](drink_type)
+    - give me [cola](drink_type)
+    - [sprite](drink_type) please
+    - i want a [sprite](drink_type)
+    - can i have a [sprite](drink_type)
+    - add [sprite](drink_type)
+    - [fanta_orange](drink_type)
+    - [fanta orange](drink_type)
+    - orange juice please
+    - i want orange juice
+    - can i have an orange juice
+    - give me an [orange juice](drink_type)
+    - i'll have [sprite](drink_type)
+    - a [cola](drink_type) and a [sprite](drink_type) please
+    - [juice](drink_type), [sprite](drink_type) and [cola](drink_type)
+    - add [juice](drink_type), [sprite](drink_type), and [cola](drink_type)
+    - i want [juice](drink_type) [sprite](drink_type) and [cola](drink_type)
+    - add [orange juice](drink_type), [sprite](drink_type), [cola](drink_type)
+
+- intent: view_menu
+  examples: |
+    - what's on the menu
+    - show me the menu
+    - what pizzas do you have
+    - what drinks do you have
+    - menu please
+    - what can i order
+    - what kind of pizzas do you have
+    - what types of pizza are available
+    - what pizza options do you have
+    - show me what you have
+    - what do you serve
+    - what's available
+    - do you have a menu
+    - can i see the menu
+    - what are your pizzas
+    - list your pizzas
+    - what pizza can i get
+
+- intent: view_order
+  examples: |
+    - show my order
+    - what's in my order
+    - order summary
+    - current order
+    - what have i ordered
+    - show the order
+    - show order
+    - what's my order
+    - view my order
+    - check my order
+    - what did i order
+    - show me my order
+    - my order please
+    - display my order
+    - show current order
+    - what's in my cart
+    - show cart
+    - my cart
+    - show bill
+    - view order
+
+- intent: checkout
+  examples: |
+    - i'm ready to order
+    - checkout
+    - place my order
+    - confirm order
+    - yes confirm my order
+    - yes place my order
+    - go ahead and place the order
+    - confirm my order please
+    - that's all for now
+    - how much is it
+    - let's pay
+    - i'm done
+    - that's everything
+    - finish order
+    - complete my order
+    - i'd like to pay now
+    - ready to checkout
+    - process my order
+    - bill please
+    - i want to pay
+    - i confirm my order
+    - place the order now
+    - finalize my order
+    - how can i pay
+    - can i pay now
+    - i want to confirm now
+    - ok confirm the order
+
+- intent: business_hours
+  examples: |
+    - what are your hours
+    - when are you open
+    - opening hours
+    - what time do you close
+    - are you open tomorrow
+    - working hours
+    - what time do you open on monday
+
+- intent: goodbye
+  examples: |
+    - bye
+    - goodbye
+    - see you
+    - thanks
+    - thank you
+    - have a good day
+
+- intent: affirm
+  examples: |
+    - yes
+    - yeah
+    - sure
+    - ok
+    - okay
+    - yes please
+    - sounds good
+    - that's right
+    - correct
+    - exactly
+    - that's correct
+    - yes that's right
+    - yep that's it
+    - confirmed
+    - it's right
+    - right
+    - yes it's right
+    - that sounds right
+    - yes correct
+    - affirmative
+    - of course
+    - absolutely
+
+- intent: price_inquiry
+  examples: |
+    - how much do i need to pay
+    - what's the total price
+    - how much is the total
+    - what's the final price
+    - how much will it cost
+    - with the discount how much is it
+    - you have discount of margherita so i just need to pay 10 euros it's right
+    - there's a discount on margherita right so the price is lower
+    - with the margherita discount the total is 10 euros is that correct
+    - i think i only need to pay 10 euros because of the discount is that right
+    - so after the discount i pay 10 euros right
+    - the margherita has a discount so my total should be around 10 euros
+    - does the discount apply to my order
+    - i have a discount so the price should be lower right
+    - can you confirm the price with the discount
+    - what's the price after the margherita discount
+    - so the discounted price is 10 euros correct
+    - total with discount is 10 euros is that right
+    - i only have to pay 10 because of the discount right
+
+- intent: deny
+  examples: |
+    - no
+    - nope
+    - not really
+    - no thanks
+    - i don't think so
+
+- intent: pickup_inquiry
+  examples: |
+    - can i pick up my order at the store
+    - can i do a pickup
+    - is pickup available
+    - do you offer pickup
+    - can i collect my order
+    - i want to pick up at the store
+    - self pickup available
+    - can i come and collect
+    - can i pick it up myself
+    - is there a takeaway option
+    - can i take it away
+    - do you have takeout
+    - i'd like to pick up instead of delivery
+
+- intent: remove_item
+  examples: |
+    - remove the [hawaiian](pizza_type)
+    - remove [hawaiian](pizza_type)
+    - i only want one [hawaiian](pizza_type)
+    - cancel the extra [hawaiian](pizza_type)
+    - delete the [hawaiian](pizza_type)
+    - take off the [hawaiian](pizza_type)
+    - i don't want the [hawaiian](pizza_type) anymore
+    - remove [margherita](pizza_type)
+    - delete [marinara](pizza_type)
+    - remove the extra [margherita](pizza_type)
+    - cancel one [hawaiian](pizza_type)
+    - remove [cola](drink_type)
+    - take off the [sprite](drink_type)
+    - i don't want the [cola](drink_type)
+    - delete the [juice](drink_type)
+    - remove the [sprite](drink_type)
+    - take away the [cola](drink_type)
+    - i changed my mind about the [hawaiian](pizza_type)
+    - i only want one [margherita](pizza_type) not two
+
+- intent: set_pickup_time
+  examples: |
+    - i will pick it up on [saturday](day_of_week)
+    - i'll come on [friday](day_of_week)
+    - i'll pick it up on [monday](day_of_week)
+    - saturday pickup
+    - i'll be there on sunday
+    - i'll come on wednesday
+    - picking up on thursday
+    - i plan to come on tuesday
+    - saturday afternoon
+    - i'll pick it up today
+    - around noon on [saturday](day_of_week)
+    - i will come on [friday](day_of_week) evening
+    - [sunday](day_of_week) at [14:00](pickup_time)
+    - pick up on [sunday](day_of_week) at [14:00](pickup_time)
+    - i will pick it up on [sunday](day_of_week) at [14:00](pickup_time)
+    - [friday](day_of_week) [19:30](pickup_time)
+    - pickup [monday](day_of_week) at [11:30](pickup_time)
+    - let's do [tuesday](day_of_week) at [22:00](pickup_time)
+    - can i pick it up on [sunday](day_of_week) [12:30](pickup_time)
+
+- regex: pickup_time
+  examples: |
+    - \b([01]?\d|2[0-3]):([0-5]\d)\b
+
+- intent: checkout_pickup
+  examples: |
+    - checkout with pickup
+    - i want to pick up my order
+    - place order for pickup
+    - confirm order with pickup
+    - finish order pickup
+    - i'll pick it up
+    - complete order for self pickup
+    - checkout pickup please
+    - i want to collect my order
+    - finalize with store pickup

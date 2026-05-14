@@ -1,0 +1,32 @@
+version: "3.1"
+
+stories:
+- story: Demo - Full pizza shop workflow
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: view_menu
+  - action: action_get_menu
+  - intent: business_hours
+  - slot_was_set:
+    - day_of_week: friday
+  - action: action_get_business_hours
+  - intent: order_pizza
+  - action: action_create_order
+  - intent: select_size
+  - slot_was_set:
+    - pizza_size: medium
+  - intent: select_pizza_type
+  - slot_was_set:
+    - pizza_type: margherita
+  - action: action_add_pizza
+  - intent: order_drink
+  - slot_was_set:
+    - drink_type: cola
+  - action: action_add_drink
+  - intent: view_order
+  - action: action_show_order_summary
+  - intent: checkout
+  - action: action_checkout_order
+  - intent: goodbye
+  - action: utter_goodbye
